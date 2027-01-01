@@ -14,8 +14,7 @@ A script that reads the session schedule and sends the daily summary, instructor
 ### Real project vs this demo
 
 - **Real project (iSchool):** automatic reminders and announcements for 500+ instructors and 500K+ learners across 3K+ daily sessions; sending them dropped from about 5 minutes to about 1 minute or less.
-- **This demo:** 15 made-up sessions and 2 announcements.
-
+- **This demo:** 50 made-up sessions over 5 days for 10 instructors, and 10 announcements.
 
 ### Project details
 
@@ -29,19 +28,48 @@ A script that reads the session schedule and sends the daily summary, instructor
 
 ## Contents
 
-[Problem](#the-problem-it-solved) · [Before and after](#before-and-after) · [How it works](#how-it-works) · [Preview](#preview) · [How I built it](#how-i-built-it) · [Try it](#try-the-sample)
+[Problem](#the-problem) · [Questions](#questions-this-project-answers) · [Answers](#how-each-question-is-answered) · [How it works](#how-it-works) · [Preview](#preview) · [How I built it](#how-i-built-it) · [Try it](#try-the-sample)
 
-## The problem it solved
+## The problem
 
-- The operations team typed the same reminders, schedules and announcements by hand every day.
-- It took time, and messages were easy to forget or send late.
+Reminders and announcements for 500+ instructors across 3K+ daily sessions were typed and sent by hand in Slack. Each round took about 5 minutes, messages were missed, and there was no daily view of which sessions were still waiting for confirmation.
 
-## Before and after
+## Questions this project answers
 
-| Before | After |
-|---|---|
-| Reminders and schedules typed by hand every day. | Daily summary and reminders go out automatically. |
-| Messages forgotten or sent late. | A dry run shows every message before it is sent. |
+1. Which sessions run today, and which are still pending confirmation?
+2. Which instructors need a reminder in the next few hours?
+3. Which announcements are due today, and to which channel?
+4. How can the messages be checked before anything is posted?
+
+## How each question is answered
+
+### 1. Which sessions run today, and which are still pending confirmation?
+
+The script reads the session schedule with Pandas and posts one daily summary: every session with its time, course, group, instructor and status, and how many are still pending.
+
+- **This demo:** Monday has 10 sessions, 3 still pending.
+- **Where in the code:** `src/slack_reminders.py` · `sample/sessions.csv`
+
+### 2. Which instructors need a reminder in the next few hours?
+
+Sessions starting within the next 3 hours (a setting) get one reminder each, tagging the instructor's Slack handle.
+
+- **This demo:** at 16:00 on Monday, 4 reminders go out for the sessions from 16:00 to 19:00.
+- **Where in the code:** `src/slack_reminders.py`
+
+### 3. Which announcements are due today, and to which channel?
+
+Announcements are kept in a list with a send time and a channel, and the script posts only the ones due today.
+
+- **This demo:** 10 announcements over 5 days, 2 a day, across 4 channels.
+- **Where in the code:** `sample/announcements.csv`
+
+### 4. How can the messages be checked before anything is posted?
+
+The script runs in dry-run mode by default and only prints the messages. It posts to Slack only with --send and a webhook URL.
+
+- **Real project:** sending reminders and announcements dropped from about 5 minutes to about 1 minute or less.
+- **Where in the code:** `src/slack_reminders.py`
 
 ## How it works
 
@@ -82,11 +110,6 @@ flowchart LR
 | **6** | Sent every message to Slack through an Incoming Webhook | Slack webhook, Python |
 | **7** | Ran it from Google Colab so the team needs nothing installed | Google Colab |
 
-## Outcome
-
-- Reminders, schedules and announcements go out on time without anyone typing them.
-- A dry-run mode prints the messages first, so they can be checked before sending.
-
 ## How to run
 
 ```bash
@@ -105,6 +128,10 @@ python src/slack_reminders.py --send
 ## Try the sample
 
 Run the script on the files in [`sample/`](sample) or open the notebook in Google Colab.
+
+## Keywords
+
+`Slack automation` · `Python` · `Pandas` · `Google Colab` · `Slack webhook` · `reminder bot` · `operations automation` · `EdTech operations` · `workflow automation`
 
 ## Skill this project added
 

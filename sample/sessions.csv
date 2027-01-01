@@ -1,16 +1,51 @@
 session_id,instructor,slack_handle,group,course,start_time,status
-S-001,Instructor 01,@instructor01,Group 01,Scratch Games,2026-01-12 17:00,Pending
-S-002,Instructor 02,@instructor02,Group 02,Scratch Games,2026-01-12 19:00,Confirmed
-S-003,Instructor 03,@instructor03,Group 03,App Inventor,2026-01-12 21:00,Pending
-S-004,Instructor 04,@instructor04,Group 04,Python Basics,2026-01-12 23:00,Pending
-S-005,Instructor 05,@instructor05,Group 05,Python Basics,2026-01-13 01:00,Confirmed
-S-006,Instructor 06,@instructor06,Group 06,Web Design,2026-01-13 03:00,Pending
-S-007,Instructor 01,@instructor01,Group 07,Scratch Games,2026-01-13 05:00,Confirmed
-S-008,Instructor 02,@instructor02,Group 08,App Inventor,2026-01-13 07:00,Pending
-S-009,Instructor 03,@instructor03,Group 09,App Inventor,2026-01-13 09:00,Confirmed
-S-010,Instructor 04,@instructor04,Group 10,Scratch Games,2026-01-13 11:00,Confirmed
-S-011,Instructor 05,@instructor05,Group 11,Scratch Games,2026-01-13 13:00,Pending
-S-012,Instructor 06,@instructor06,Group 12,App Inventor,2026-01-13 15:00,Pending
-S-013,Instructor 01,@instructor01,Group 13,Python Basics,2026-01-13 17:00,Pending
-S-014,Instructor 02,@instructor02,Group 14,Python Basics,2026-01-13 19:00,Confirmed
-S-015,Instructor 03,@instructor03,Group 15,Python Basics,2026-01-13 21:00,Confirmed
+S-001,Instructor 01,@instructor01,Group 01,Web Design,2026-01-12 13:00,Confirmed
+S-002,Instructor 02,@instructor02,Group 02,Python Games,2026-01-12 14:00,Confirmed
+S-003,Instructor 03,@instructor03,Group 03,Unity 2D,2026-01-12 15:00,Confirmed
+S-004,Instructor 04,@instructor04,Group 04,Python Basics,2026-01-12 16:00,Pending
+S-005,Instructor 05,@instructor05,Group 05,Minecraft Coding,2026-01-12 17:00,Confirmed
+S-006,Instructor 06,@instructor06,Group 06,Arduino Basics,2026-01-12 18:00,Confirmed
+S-007,Instructor 07,@instructor07,Group 07,App Inventor,2026-01-12 19:00,Pending
+S-008,Instructor 08,@instructor08,Group 08,Roblox Studio,2026-01-12 20:00,Confirmed
+S-009,Instructor 09,@instructor09,Group 09,AI for Kids,2026-01-12 21:00,Confirmed
+S-010,Instructor 10,@instructor10,Group 10,Scratch Games,2026-01-12 22:00,Pending
+S-011,Instructor 01,@instructor01,Group 11,Web Design,2026-01-13 13:00,Confirmed
+S-012,Instructor 02,@instructor02,Group 12,Python Games,2026-01-13 14:00,Pending
+S-013,Instructor 03,@instructor03,Group 13,Unity 2D,2026-01-13 15:00,Confirmed
+S-014,Instructor 04,@instructor04,Group 14,Python Basics,2026-01-13 16:00,Confirmed
+S-015,Instructor 05,@instructor05,Group 15,Minecraft Coding,2026-01-13 17:00,Confirmed
+S-016,Instructor 06,@instructor06,Group 16,Arduino Basics,2026-01-13 18:00,Confirmed
+S-017,Instructor 07,@instructor07,Group 17,App Inventor,2026-01-13 19:00,Confirmed
+S-018,Instructor 08,@instructor08,Group 18,Roblox Studio,2026-01-13 20:00,Confirmed
+S-019,Instructor 09,@instructor09,Group 19,AI for Kids,2026-01-13 21:00,Confirmed
+S-020,Instructor 10,@instructor10,Group 20,Scratch Games,2026-01-13 22:00,Confirmed
+S-021,Instructor 01,@instructor01,Group 21,Web Design,2026-01-14 13:00,Pending
+S-022,Instructor 02,@instructor02,Group 22,Python Games,2026-01-14 14:00,Confirmed
+S-023,Instructor 03,@instructor03,Group 23,Unity 2D,2026-01-14 15:00,Confirmed
+S-024,Instructor 04,@instructor04,Group 24,Python Basics,2026-01-14 16:00,Pending
+S-025,Instructor 05,@instructor05,Group 25,Minecraft Coding,2026-01-14 17:00,Confirmed
+S-026,Instructor 06,@instructor06,Group 26,Arduino Basics,2026-01-14 18:00,Confirmed
+S-027,Instructor 07,@instructor07,Group 27,App Inventor,2026-01-14 19:00,Pending
+S-028,Instructor 08,@instructor08,Group 28,Roblox Studio,2026-01-14 20:00,Pending
+S-029,Instructor 09,@instructor09,Group 29,AI for Kids,2026-01-14 21:00,Pending
+S-030,Instructor 10,@instructor10,Group 30,Scratch Games,2026-01-14 22:00,Confirmed
+S-031,Instructor 01,@instructor01,Group 31,Web Design,2026-01-15 13:00,Pending
+S-032,Instructor 02,@instructor02,Group 32,Python Games,2026-01-15 14:00,Pending
+S-033,Instructor 03,@instructor03,Group 33,Unity 2D,2026-01-15 15:00,Confirmed
+S-034,Instructor 04,@instructor04,Group 34,Python Basics,2026-01-15 16:00,Confirmed
+S-035,Instructor 05,@instructor05,Group 35,Minecraft Coding,2026-01-15 17:00,Confirmed
+S-036,Instructor 06,@instructor06,Group 36,Arduino Basics,2026-01-15 18:00,Confirmed
+S-037,Instructor 07,@instructor07,Group 37,App Inventor,2026-01-15 19:00,Pending
+S-038,Instructor 08,@instructor08,Group 38,Roblox Studio,2026-01-15 20:00,Confirmed
+S-039,Instructor 09,@instructor09,Group 39,AI for Kids,2026-01-15 21:00,Confirmed
+S-040,Instructor 10,@instructor10,Group 40,Scratch Games,2026-01-15 22:00,Confirmed
+S-041,Instructor 01,@instructor01,Group 41,Web Design,2026-01-16 13:00,Confirmed
+S-042,Instructor 02,@instructor02,Group 42,Python Games,2026-01-16 14:00,Pending
+S-043,Instructor 03,@instructor03,Group 43,Unity 2D,2026-01-16 15:00,Confirmed
+S-044,Instructor 04,@instructor04,Group 44,Python Basics,2026-01-16 16:00,Pending
+S-045,Instructor 05,@instructor05,Group 45,Minecraft Coding,2026-01-16 17:00,Confirmed
+S-046,Instructor 06,@instructor06,Group 46,Arduino Basics,2026-01-16 18:00,Pending
+S-047,Instructor 07,@instructor07,Group 47,App Inventor,2026-01-16 19:00,Pending
+S-048,Instructor 08,@instructor08,Group 48,Roblox Studio,2026-01-16 20:00,Confirmed
+S-049,Instructor 09,@instructor09,Group 49,AI for Kids,2026-01-16 21:00,Confirmed
+S-050,Instructor 10,@instructor10,Group 50,Scratch Games,2026-01-16 22:00,Pending
