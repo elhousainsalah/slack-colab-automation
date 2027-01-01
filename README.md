@@ -11,6 +11,11 @@ A script that reads the session schedule and sends the daily summary, instructor
 > [!NOTE]
 > This is a demo rebuilt with **made-up data**. It shows how the real system was designed and built; no client or employer data is included.
 
+### Real project vs this demo
+
+- **Real project (iSchool):** automatic reminders and announcements for 500+ instructors and 500K+ learners across 3K+ daily sessions; sending them dropped from about 5 minutes to about 1 minute or less.
+- **This demo:** 15 made-up sessions and 2 announcements.
+
 ## Contents
 
 [Problem](#the-problem-it-solved) · [Before and after](#before-and-after) · [How it works](#how-it-works) · [Preview](#preview) · [How I built it](#how-i-built-it) · [Try it](#try-the-sample)
