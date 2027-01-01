@@ -1,28 +1,44 @@
-# Slack & Google Colab Automation
+# Slack Reminders Automation with Python, Pandas & Google Colab
 
 **Python (Pandas) | Google Colab | Slack | 2024 | Built at iSchool (EdTech)**
 
-> This repository is a demo rebuilt with made-up sample data. It shows the design and logic of the real project; no client or employer data is included.
+A script that reads the session schedule and sends the daily summary, instructor reminders and team announcements to Slack automatically.
 
-## The problem
-The operations team sent the same reminders, session schedules and announcements by hand every day. It took time and messages were easy to miss.
+> **Note:** This is a demo rebuilt with made-up data. It shows how the real system was designed and built; no client or employer data is included.
 
-## What the automation does
-- Reads the session schedule (exported from a Google Sheet as CSV) with **Pandas**.
-- Posts a **daily summary** of today's sessions, with how many are still pending confirmation.
-- Sends each instructor a **reminder** a few hours before their session.
-- Sends **scheduled announcements** to the right channel on the right day.
-- Runs from **Google Colab**, so the team can run it without installing anything.
+## The problem it solved
 
-## Files
-| File | Purpose |
+- The operations team typed the same reminders, schedules and announcements by hand every day.
+- It took time, and messages were easy to forget or send late.
+
+## What's inside
+
+| Tab / File | What it holds |
 |---|---|
-| `src/slack_reminders.py` | The script: load schedule, build messages, post to Slack |
-| `slack_reminders_colab.ipynb` | The same steps as a Colab notebook |
-| `sample/sessions.csv` | Made-up session schedule |
-| `sample/announcements.csv` | Made-up announcements with send dates |
+| src/slack_reminders.py | The script: load the schedule, build the messages, post to Slack |
+| slack_reminders_colab.ipynb | The same steps as a Google Colab notebook |
+| sample/sessions.csv | Made-up session schedule |
+| sample/announcements.csv | Made-up announcements with send dates |
+
+## How I built it
+
+| Step | What I did | Tools |
+|---|---|---|
+| 1 | Exported the session schedule from Google Sheets as a CSV file | Google Sheets |
+| 2 | Loaded and sorted the schedule by start time | Python, Pandas |
+| 3 | Built a daily summary of today's sessions and how many are still pending | Pandas filtering |
+| 4 | Picked the sessions starting in the next few hours and wrote a reminder for each instructor | Pandas, Python date handling |
+| 5 | Added scheduled announcements that go to the right channel on the right day | Pandas |
+| 6 | Sent every message to Slack through an Incoming Webhook | Slack webhook, Python |
+| 7 | Ran it from Google Colab so the team needs nothing installed | Google Colab |
+
+## Result
+
+- Reminders, schedules and announcements go out on time without anyone typing them.
+- A dry-run mode prints the messages first, so they can be checked before sending.
 
 ## How to run
+
 ```bash
 pip install -r requirements.txt
 # Dry run: prints the messages only
@@ -32,13 +48,14 @@ export SLACK_WEBHOOK_URL="<your webhook url>"
 python src/slack_reminders.py --send
 ```
 
-Sample output:
-```
-*Sessions for Mon 12 Jan: 4* (3 still pending confirmation)
-- 17:00 | Scratch Games | Group 01 | Instructor 01 | Pending
-...
-@instructor01 reminder: Scratch Games with Group 01 starts at 17:00 on Mon 12 Jan. Please join 10 minutes early.
-```
+## Tools used
+
+Python, Pandas, Google Colab, Slack Incoming Webhooks, Google Sheets
+
+## Try the sample
+
+Run the script on the files in [`sample/`](sample) or open the notebook in Google Colab.
 
 ## Skill this project added
-Moving from spreadsheets to code: Python with Pandas for data handling, and connecting a script to Slack to replace repetitive manual messages.
+
+Moving from spreadsheets to code: Python and Pandas for data, and a script that talks to Slack.
