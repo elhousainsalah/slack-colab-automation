@@ -1,0 +1,16 @@
+session_id,instructor,slack_handle,group,course,start_time,status
+S-001,Instructor 01,@instructor01,Group 01,Scratch Games,2026-01-12 17:00,Pending
+S-002,Instructor 02,@instructor02,Group 02,Scratch Games,2026-01-12 19:00,Confirmed
+S-003,Instructor 03,@instructor03,Group 03,App Inventor,2026-01-12 21:00,Pending
+S-004,Instructor 04,@instructor04,Group 04,Python Basics,2026-01-12 23:00,Pending
+S-005,Instructor 05,@instructor05,Group 05,Python Basics,2026-01-13 01:00,Confirmed
+S-006,Instructor 06,@instructor06,Group 06,Web Design,2026-01-13 03:00,Pending
+S-007,Instructor 01,@instructor01,Group 07,Scratch Games,2026-01-13 05:00,Confirmed
+S-008,Instructor 02,@instructor02,Group 08,App Inventor,2026-01-13 07:00,Pending
+S-009,Instructor 03,@instructor03,Group 09,App Inventor,2026-01-13 09:00,Confirmed
+S-010,Instructor 04,@instructor04,Group 10,Scratch Games,2026-01-13 11:00,Confirmed
+S-011,Instructor 05,@instructor05,Group 11,Scratch Games,2026-01-13 13:00,Pending
+S-012,Instructor 06,@instructor06,Group 12,App Inventor,2026-01-13 15:00,Pending
+S-013,Instructor 01,@instructor01,Group 13,Python Basics,2026-01-13 17:00,Pending
+S-014,Instructor 02,@instructor02,Group 14,Python Basics,2026-01-13 19:00,Confirmed
+S-015,Instructor 03,@instructor03,Group 15,Python Basics,2026-01-13 21:00,Confirmed
