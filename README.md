@@ -16,6 +16,17 @@ A script that reads the session schedule and sends the daily summary, instructor
 - **Real project (iSchool):** automatic reminders and announcements for 500+ instructors and 500K+ learners across 3K+ daily sessions; sending them dropped from about 5 minutes to about 1 minute or less.
 - **This demo:** 15 made-up sessions and 2 announcements.
 
+
+### Project details
+
+| | |
+|---|---|
+| **Role** | Built the scripts myself at iSchool as an Operations Specialist |
+| **Company** | iSchool, an EdTech company teaching coding to children: 500+ instructors, 500K+ learners and 3K+ daily sessions |
+| **Timeline** | August 2024 |
+| **What it covers** | Session schedules, instructor reminders and team announcements sent to Slack automatically from Python (Pandas) in Google Colab |
+| **Results** | Sending time dropped from about 5 minutes to about 1 minute or less, with far fewer repetitive manual messages |
+
 ## Contents
 
 [Problem](#the-problem-it-solved) · [Before and after](#before-and-after) · [How it works](#how-it-works) · [Preview](#preview) · [How I built it](#how-i-built-it) · [Try it](#try-the-sample)
