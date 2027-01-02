@@ -11,6 +11,9 @@ A script that reads the session schedule and sends the daily summary, instructor
 > [!NOTE]
 > This is a demo rebuilt with **made-up data**. It shows how the real system was designed and built; no client or employer data is included.
 
+> [!TIP]
+> **Live dashboards:** [Sample dashboard](https://elhousainsalah.github.io/p/slack-reminders/) · [Try it yourself](https://elhousainsalah.github.io/p/slack-reminders/try.html) · [Google Sheet](https://docs.google.com/spreadsheets/d/1mjyLbvSEIEghWZIPsvXUjVihHrw2N7jfWLZzenxzJOo/edit?usp=sharing) · [Make your own copy](https://docs.google.com/spreadsheets/d/1mjyLbvSEIEghWZIPsvXUjVihHrw2N7jfWLZzenxzJOo/copy)
+
 ### Real project vs this demo
 
 - **Real project (iSchool):** automatic reminders and announcements for 500+ instructors and 500K+ learners across 3K+ daily sessions; sending them dropped from about 5 minutes to about 1 minute or less.
@@ -28,7 +31,7 @@ A script that reads the session schedule and sends the daily summary, instructor
 
 ## Contents
 
-[Problem](#the-problem) · [Questions](#questions-this-project-answers) · [Answers](#how-each-question-is-answered) · [How it works](#how-it-works) · [Preview](#preview) · [How I built it](#how-i-built-it) · [Try it](#try-the-sample)
+[Problem](#the-problem) · [Questions](#questions-this-project-answers) · [Answers](#how-each-question-is-answered) · [How it works](#how-it-works) · [Preview](#preview) · [How I built it](#how-i-built-it) · [How to run](#how-to-run) · [All formulas](#all-formulas) · [Try it](#try-it-yourself) · [Data](#data) · [Limits](#limits) · [What I learned](#what-i-learned)
 
 ## The problem
 
@@ -90,6 +93,7 @@ flowchart LR
 | src/slack_reminders.py | The script: load the schedule, build the messages, post to Slack |
 | slack_reminders_colab.ipynb | The same steps as a Google Colab notebook |
 | sample/sessions.csv | Made-up session schedule |
+| sample/slack_reminders_sample.xlsx | The same logic as the Python script, built in Google Sheets formulas |
 | sample/announcements.csv | Made-up announcements with send dates |
 
 ## Preview
@@ -121,19 +125,57 @@ export SLACK_WEBHOOK_URL="<your webhook url>"
 python src/slack_reminders.py --send
 ```
 
+## All formulas
+
+Every formula in the sheet, in tab order. The same list is in the sheet's `5_Formulas` tab.
+
+| # | Tab | Column | Header | Formula | What it does |
+|:---:|---|:---:|---|---|---|
+| 1 | 1_Sessions | H | Reminder Message | `=C2&" reminder: "&E2&" with "&D2&" starts at "&TEXT(F2,"hh:mm")&" on "&TEXT(F2,"ddd dd mmm")&". Please join 10 minutes early."` | Builds the reminder text, same as reminder_text in Python. |
+| 2 | 2_Announcements | D | Send Today? | `=IF(INT(A2)=INT('3_Daily_Summary'!$B$1),"Yes","No")` | Yes when the announcement is due on the chosen day. |
+| 3 | 3_Daily_Summary | B | Sessions | `=COUNTIFS('1_Sessions'!F:F,">="&A4,'1_Sessions'!F:F,"<"&A4+1)` | Counts the sessions on that day. |
+| 4 | 3_Daily_Summary | C | Confirmed | `=COUNTIFS('1_Sessions'!F:F,">="&A4,'1_Sessions'!F:F,"<"&A4+1,'1_Sessions'!G:G,"Confirmed")` | Counts confirmed sessions on that day. |
+| 5 | 3_Daily_Summary | D | Pending | `=COUNTIFS('1_Sessions'!F:F,">="&A4,'1_Sessions'!F:F,"<"&A4+1,'1_Sessions'!G:G,"Pending")` | Counts sessions still waiting for confirmation. |
+| 6 | 3_Daily_Summary | E | Announcements | `=COUNTIFS('2_Announcements'!A:A,">="&A4,'2_Announcements'!A:A,"<"&A4+1)` | Counts the announcements due that day. |
+| 7 | 3_Daily_Summary | F | Summary Message | `="Sessions for "&TEXT(A4,"ddd dd mmm")&": "&B4&" ("&D4&" still pending confirmation)"` | Builds the first line of the daily Slack summary. |
+| 8 | 3_Daily_Summary | Totals row | Total | `=SUM(B4:B8)` | Week total for each column. |
+
 ## Tools used
 
 `Python` · `Pandas` · `Google Colab` · `Slack Incoming Webhooks` · `Google Sheets`
 
-## Try the sample
+## Try it yourself
 
-Run the script on the files in [`sample/`](sample) or open the notebook in Google Colab.
+| | Link |
+|---|---|
+| Sample dashboard, with filters | [Open](https://elhousainsalah.github.io/p/slack-reminders/) |
+| Try it yourself: change the rules or edit the data and everything recalculates | [Open](https://elhousainsalah.github.io/p/slack-reminders/try.html) |
+| The Google Sheet, view only | [Open](https://docs.google.com/spreadsheets/d/1mjyLbvSEIEghWZIPsvXUjVihHrw2N7jfWLZzenxzJOo/edit?usp=sharing) |
+| Your own editable copy of the sheet | [Make a copy](https://docs.google.com/spreadsheets/d/1mjyLbvSEIEghWZIPsvXUjVihHrw2N7jfWLZzenxzJOo/copy) |
+| The sample as an Excel file | [Download](https://github.com/elhousainsalah/slack-colab-automation/raw/main/sample/slack_reminders_sample.xlsx) |
+
+## Data
+
+All data in this project is **made up for the demo**. No client or employer data is included.
+
+| Tab | What it holds |
+|---|---|
+| `sessions.csv / 1_Sessions` | 50 sessions over one week of January 2026, 10 a day |
+| `announcements.csv / 2_Announcements` | 10 announcements |
+| `3_Daily_Summary` | Sessions, confirmed, pending and announcements per day |
+| `4_Python_Logic` | What each part of the Python script does, step by step |
+
+## Limits
+
+- It sends on a schedule. A session added after the last run waits for the next run.
+- Posting to Slack needs a webhook URL. Without one it runs as a dry run and only prints the messages.
+- Reminders go to one channel. Reminders per person would need each person's Slack ID.
 
 ## Keywords
 
 `Slack automation` · `Python` · `Pandas` · `Google Colab` · `Slack webhook` · `reminder bot` · `operations automation` · `EdTech operations` · `workflow automation`
 
-## Skill this project added
+## What I learned
 
 Moving from spreadsheets to code: Python and Pandas for data, and a script that talks to Slack.
 
